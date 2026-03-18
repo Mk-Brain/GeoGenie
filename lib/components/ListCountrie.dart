@@ -20,15 +20,19 @@ class _ListcountrieState extends State<Listcountrie> {
           itemCount: widget.countries.length,
           itemBuilder: (context, int index) {
             Country country = widget.countries[index];
-            Map<String, String> flags = country.flagtoMap();
-           // print("$index>>>>>>>>>>>>>>> ${country.translations}<<<<<<<<<<<<<<");
+            //print("$index>>>>>> translations >>>>>>>>>> ${country.translations}<<<<<<<<<<<<<<");
             return Card(
-              child:ListTile(
-                leading: Image.network(flags['png']!, fit: BoxFit.cover),
-                title: Text("country.name"),
-                subtitle: Text(country.capital?.first ?? "Aucune capitale"),
+              child: ListTile(
+                leading: Image.network(
+                  country.flags['png'],
+                  fit: BoxFit.cover,
+                  width: 100,
+                ),
+                title: Text(
+                  country.translations['fra']['common'] ?? "Aucun nom",
+                ),
+                subtitle: Text("${country.population} habitants"),
               ),
-              
             );
           },
         ),

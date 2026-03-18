@@ -23,7 +23,7 @@ void main() {
 //requette pour recuperer les pays
 Future<List<Country>> fetchCountries() async {
   final uri = Uri.parse(
-    'https://restcountries.com/v3.1/all?fields=translations,capital,currencies,flags,region,languages,independent',
+    'https://restcountries.com/v3.1/all?fields=translations,capital,currencies,flags,region,languages,independent,population',
   );
   //si la requette echoue a cause d'une erreur de reseau,
   //on essaye une fois de plus avant de jeter l'exception
@@ -33,7 +33,7 @@ Future<List<Country>> fetchCountries() async {
     //pour les rendre plus facile a manipuler dans l'application
     if (response.statusCode == 200) {
       List jsonResponse = json.decode(response.body);
-      print(" $jsonResponse");
+      //print(" $jsonResponse");
       return jsonResponse.map((country) => Country.fromJson(country)).toList();
     } else {
       print(">>>>>>>>>>>>>>>>>> retour ${response.statusCode}");
@@ -204,34 +204,24 @@ class _AppState extends State<App> {
         ),
         body: RefreshIndicator(
           onRefresh: _refreshCountries,
-          child: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  physics: AlwaysScrollableScrollPhysics(),
-                  child: FutureBuilder(
-                    future: countries,
-                    builder: (context, snapshot) {
-                      if (snapshot.hasError) {
-                        print("Erreur lors du chargement des pays: ${snapshot.error}");
-                        return Center(
-                          
-                          child: Text(
-                            'Erreur: ${snapshot.error}',
-                            style: TextStyle(color: Colors.red),
-                          ),
-                        );
-                      } else if (snapshot.hasData) {
-                         c = snapshot.data as List<Country>;
-                        print("nombre de pays récupérés: ${c.length}");
-                        return isgrid ? Gridcountrie(c) : Listcountrie(c);
-                      }
-                      return const Center(child: CircularProgressIndicator());
-                    },
+          child: FutureBuilder(
+            future: countries,
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                print("Erreur lors du chargement des pays: ${snapshot.error}");
+                return Center(
+                  child: Text(
+                    'Erreur: ${snapshot.error}',
+                    style: TextStyle(color: Colors.red),
                   ),
-                ),
-              ),
-            ],
+                );
+              } else if (snapshot.hasData) {
+                c = snapshot.data as List<Country>;
+                print("nombre de pays récupérés: ${c.length}");
+                return isgrid ? Gridcountrie(c) : Listcountrie(c);
+              }
+              return const Center(child: CircularProgressIndicator());
+            },
           ),
         ),
       ),

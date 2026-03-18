@@ -22,7 +22,13 @@ class Appthem {
         ),
         titleTextStyle: TextStyle(color: Colors.white, fontSize: 20),
       ),
-      textTheme: TextTheme(bodyMedium: TextStyle(fontSize: 20)),
+      textTheme: TextTheme(
+        bodyMedium: TextStyle(
+          fontSize: 16,
+          color: Colors.white,
+          fontStyle: FontStyle.italic,
+        ),
+      ),
 
       scaffoldBackgroundColor: const Color.fromARGB(221, 2, 77, 139),
     );

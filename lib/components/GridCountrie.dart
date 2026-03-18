@@ -14,49 +14,53 @@ class _GridcountrieState extends State<Gridcountrie> {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(left: 8, right: 8, top: 4),
-      child: GridView.builder(
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisSpacing: 10,
-          mainAxisSpacing: 10,
-          crossAxisCount: 2,
-        ),
-        itemCount: widget.countries.length,
-        itemBuilder: (context, int index) {
-          Country country = widget.countries[index];
+      child: Scrollbar(
+        scrollbarOrientation: ScrollbarOrientation.left,
+        child: GridView.builder(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisSpacing: 10,
+            mainAxisSpacing: 10,
+            crossAxisCount: 2,
+          ),
+          itemCount: widget.countries.length,
+          itemBuilder: (context, int index) {
+            Country country = widget.countries[index];
 
-          print(
-            "$index>>>>>> translations >>>>>>>>>> ${country.translations}<<<<<<<<<<<<<<",
-          );
-          return Stack(
-            children: <Widget>[
-              Container(
-                height: 200,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: Colors.amber,
+            return Stack(
+              children: <Widget>[
+                Container(
+                  height: 200,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12),
+                    color: Colors.amber,
+                  ),
+                  child: Image.network(
+                    country.flags['png']!,
+                    fit: BoxFit.cover,
+                  ),
                 ),
-                child: Image.network(country.flags['png']!, fit: BoxFit.cover),
-              ),
-              Center(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    /*Text(
-                      widget.countries[index].independent.toString(),
-                      style: const TextStyle(
-                        fontSize: 8,
-                        fontWeight: FontWeight.bold,
+                Container(
+                  height: 60,
+                  width: double.infinity,
+                  margin: EdgeInsets.only(top: 140),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withOpacity(0.5),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Text(
+                        country.translations['fra']['common'] ?? "Aucun nom",
                       ),
-                    ),*/
-                    //Text('${widget.countries[index].capital}'),
-                    //Text(widget.countries[index].currencies),
-                  ],
+                      Text("${country.population} habitants"),
+                    ],
+                  ),
                 ),
-              ),
-            ],
-          );
-        },
+              ],
+            );
+          },
+        ),
       ),
     );
   }

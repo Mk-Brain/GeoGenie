@@ -6,6 +6,7 @@ class Country {
   Map<String, dynamic>? languages;
   List<String>? capital;
   String region;
+  int population;
 
   Country({
     required this.flags,
@@ -15,27 +16,8 @@ class Country {
     required this.languages,
     required this.capital,
     required this.region,
+    required this.population,
   });
-
-  // Convertit la chaîne de caractères des drapeaux en une Map<String, String>
-  Map<String, String> flagtoMap() {
-    Map<String, String> myMap = {};
-    /*
-    List<String> infoFlag = this.flags
-        .replaceAll("{", "")
-        .replaceAll("}", "")
-        .replaceAll(".png,", ".png|")
-        .replaceAll(".svg,", ".svg|")
-        .split('|');
-
-    for (String item in infoFlag) {
-      List<String> keyValue = item.split(': ');
-      if (keyValue.length == 2) {
-        myMap[keyValue[0].trim()] = keyValue[1].trim();
-      }
-    }*/
-    return myMap;
-  }
 
   factory Country.fromJson(Map<String, dynamic> json) {
     return Country(
@@ -46,6 +28,7 @@ class Country {
       independent: json["independent"] as bool,
       capital: List<String>.from(json["capital"].map((x) => x)),
       region: json["region"].toString(),
+      population: json["population"] as int,
     );
   }
 
@@ -57,5 +40,6 @@ class Country {
     "independent": independent,
     "capital": List<dynamic>.from(capital!.map((x) => x)),
     "region": region,
+    "population": population,
   };
 }
