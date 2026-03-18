@@ -1,9 +1,9 @@
 class Country {
-  String flags;
-  String? translations;
-  String currencies;
+  Map<String, dynamic> flags;
+  Map<String, dynamic> translations;
+  Map<String, dynamic> currencies;
   bool independent;
-  Map<String, String>? languages;
+  Map<String, dynamic>? languages;
   List<String>? capital;
   String region;
 
@@ -20,7 +20,7 @@ class Country {
   // Convertit la chaîne de caractères des drapeaux en une Map<String, String>
   Map<String, String> flagtoMap() {
     Map<String, String> myMap = {};
-
+    /*
     List<String> infoFlag = this.flags
         .replaceAll("{", "")
         .replaceAll("}", "")
@@ -33,7 +33,7 @@ class Country {
       if (keyValue.length == 2) {
         myMap[keyValue[0].trim()] = keyValue[1].trim();
       }
-    }
+    }*/
     return myMap;
   }
 

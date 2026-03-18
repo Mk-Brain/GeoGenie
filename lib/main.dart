@@ -33,7 +33,7 @@ Future<List<Country>> fetchCountries() async {
     //pour les rendre plus facile a manipuler dans l'application
     if (response.statusCode == 200) {
       List jsonResponse = json.decode(response.body);
-      //print(" $jsonResponse");
+      print(" $jsonResponse");
       return jsonResponse.map((country) => Country.fromJson(country)).toList();
     } else {
       print(">>>>>>>>>>>>>>>>>> retour ${response.statusCode}");
@@ -70,19 +70,26 @@ class App extends StatefulWidget {
 
 class _AppState extends State<App> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  List<Country> countries = [];
+  Future<List<Country>> countries = Future.value([]);
+  List<Country> c = [];
 
   bool isgrid = true;
+
+  Future<void> _refreshCountries() async {
+    setState(() {
+      countries = fetchCountries();
+    });
+  }
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    countries = fetchCountries();
   }
 
   @override
   Widget build(BuildContext context) {
-    print("Nombre de pays récupérés: ${countries.length}");
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: Appthem.lightTheme(),
@@ -93,6 +100,8 @@ class _AppState extends State<App> {
         appBar: AppBar(
           actions: <Widget>[
             IconButton(onPressed: () {}, icon: Icon(Icons.search)),
+            //boutton de settings permettant de trier les pay
+            //et de modifier l'affichage(liste / grille)
             PopupMenuButton<int>(
               itemBuilder: (context) => [
                 PopupMenuItem(
@@ -182,7 +191,7 @@ class _AppState extends State<App> {
                   setState(() {
                     isgrid = false;
                   });
-                }else if (value == 3) {
+                } else if (value == 3) {
                   setState(() {
                     isgrid = true;
                   });
@@ -194,25 +203,35 @@ class _AppState extends State<App> {
           backgroundColor: Colors.blue,
         ),
         body: RefreshIndicator(
-          onRefresh: () async {
-            final refreshedCountries = await fetchCountries();
-            setState(() {
-              countries = refreshedCountries;
-            });
-          },
-          child: FutureBuilder(
-            future: fetchCountries(),
-            builder: (context, snapshot) {
-              if (snapshot.hasData) {
-                countries = snapshot.data as List<Country>;
-                return isgrid
-                    ? Gridcountrie(countries)
-                    : Listcountrie(countries);
-              } else if (snapshot.hasError) {
-                return Text('Erreur: ${snapshot.error}');
-              }
-              return const Center(child: CircularProgressIndicator());
-            },
+          onRefresh: _refreshCountries,
+          child: Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  physics: AlwaysScrollableScrollPhysics(),
+                  child: FutureBuilder(
+                    future: countries,
+                    builder: (context, snapshot) {
+                      if (snapshot.hasError) {
+                        print("Erreur lors du chargement des pays: ${snapshot.error}");
+                        return Center(
+                          
+                          child: Text(
+                            'Erreur: ${snapshot.error}',
+                            style: TextStyle(color: Colors.red),
+                          ),
+                        );
+                      } else if (snapshot.hasData) {
+                         c = snapshot.data as List<Country>;
+                        print("nombre de pays récupérés: ${c.length}");
+                        return isgrid ? Gridcountrie(c) : Listcountrie(c);
+                      }
+                      return const Center(child: CircularProgressIndicator());
+                    },
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
