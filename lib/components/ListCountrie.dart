@@ -1,0 +1,38 @@
+import 'package:flutter/material.dart';
+import 'package:le_retour/models/Country_model.dart';
+
+class Listcountrie extends StatefulWidget {
+  final List<Country> countries;
+  const Listcountrie(this.countries, {super.key});
+
+  @override
+  State<Listcountrie> createState() => _ListcountrieState();
+}
+
+class _ListcountrieState extends State<Listcountrie> {
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 8, right: 8, top: 4),
+      child: Scrollbar(
+        scrollbarOrientation: ScrollbarOrientation.left,
+        child: ListView.builder(
+          itemCount: widget.countries.length,
+          itemBuilder: (context, int index) {
+            Country country = widget.countries[index];
+            Map<String, String> flags = country.flagtoMap();
+           // print("$index>>>>>>>>>>>>>>> ${country.translations}<<<<<<<<<<<<<<");
+            return Card(
+              child:ListTile(
+                leading: Image.network(flags['png']!, fit: BoxFit.cover),
+                title: Text("country.name"),
+                subtitle: Text(country.capital?.first ?? "Aucune capitale"),
+              ),
+              
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
