@@ -172,7 +172,9 @@ class _AppState extends State<App> {
               } else if (snapshot.hasData) {
                 c = snapshot.data as List<Country>;
                 print("nombre de pays récupérés: ${c.length}");
-                return isgrid ? Gridcountrie(c, _currentslidervalue) : Listcountrie(c);
+                return isgrid
+                    ? Gridcountrie(c, _currentslidervalue)
+                    : Listcountrie(c, _currentslidervalue);
               }
               return const Center(child: CircularProgressIndicator());
             },
@@ -245,6 +247,7 @@ class _AppState extends State<App> {
           margin: EdgeInsets.only(bottom: 16, left: 16, right: 16),
           child: Slider(
             value: _currentslidervalue,
+            divisions: 250,
             onChanged: (newValue) {
               setState(() {
                 _currentslidervalue = newValue;
