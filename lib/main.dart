@@ -74,6 +74,7 @@ class _AppState extends State<App> {
   List<Country> c = [];
 
   bool isgrid = true;
+  double _currentslidervalue = 250;
 
   Future<void> _refreshCountries() async {
     setState(() {
@@ -108,17 +109,6 @@ class _AppState extends State<App> {
                   value: 1,
                   child: Row(
                     children: [
-                      const Icon(Icons.filter_list),
-                      const SizedBox(width: 10),
-                      const Text("Trier par"),
-                      const Icon(Icons.arrow_drop_down),
-                    ],
-                  ),
-                ),
-                PopupMenuItem(
-                  value: 2,
-                  child: Row(
-                    children: [
                       const Icon(Icons.list),
                       const SizedBox(width: 10),
                       const Text("affichage en liste"),
@@ -126,7 +116,7 @@ class _AppState extends State<App> {
                   ),
                 ),
                 PopupMenuItem(
-                  value: 3,
+                  value: 2,
                   child: Row(
                     children: [
                       const Icon(Icons.grid_on),
@@ -143,55 +133,10 @@ class _AppState extends State<App> {
               onSelected: (value) {
                 // if value 1 show dialog
                 if (value == 1) {
-                  showModalBottomSheet(
-                    context: _scaffoldKey.currentContext!,
-                    builder: (context) {
-                      return Padding(
-                        padding: EdgeInsets.all(8),
-                        child: Column(
-                          children: [
-                            ListTile(
-                              leading: const Icon(Icons.public),
-                              title: const Text('Par continent'),
-                              onTap: () {
-                                print("Par continent selected");
-                              },
-                            ),
-                            ListTile(
-                              leading: const Icon(Icons.people),
-                              title: const Text('Par population'),
-                              onTap: () {
-                                print("Par population selected");
-                              },
-                            ),
-                            ListTile(
-                              leading: const Icon(Icons.format_list_numbered),
-                              title: const Text('Par nom'),
-                              onTap: () {
-                                print("Par nom");
-                              },
-                            ),
-                            ListTile(
-                              leading: const Icon(Icons.format_list_numbered),
-                              title: const Text('Par langue'),
-                              onTap: () {
-                                print("Par langue");
-                              },
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ).then((value) {
-                    // Handle the value returned from the bottom sheet if needed
-                    print("Bottom sheet closed with value: $value");
-                  });
-                  // if value 2 show dialog
-                } else if (value == 2) {
                   setState(() {
                     isgrid = false;
                   });
-                } else if (value == 3) {
+                } else if (value == 2) {
                   setState(() {
                     isgrid = true;
                   });
@@ -209,28 +154,106 @@ class _AppState extends State<App> {
             builder: (context, snapshot) {
               if (snapshot.hasError) {
                 print("Erreur lors du chargement des pays: ${snapshot.error}");
-                return Container(
+                return SizedBox(
                   width: MediaQuery.of(context).size.width,
-                  height: double.infinity,
-                  child: Expanded(
-                    child: SingleChildScrollView(
-                      physics: const AlwaysScrollableScrollPhysics(),
-                      child: Center(
-                        child: Text(
-                          'Erreur: ${snapshot.error}',
-                          style: TextStyle(color: Colors.red),
+                  height: MediaQuery.of(context).size.height,
+                  child: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    child: Center(
+                      child: Text(
+                        'Erreur: ${snapshot.error}',
+                        style: TextStyle(
+                          color: const Color.fromARGB(255, 255, 255, 255),
                         ),
                       ),
                     ),
                   ),
                 );
-              } else if (snapshot.hasData) { 
+              } else if (snapshot.hasData) {
                 c = snapshot.data as List<Country>;
                 print("nombre de pays récupérés: ${c.length}");
-                return isgrid ? Gridcountrie(c) : Listcountrie(c);
+                return isgrid ? Gridcountrie(c, _currentslidervalue) : Listcountrie(c);
               }
               return const Center(child: CircularProgressIndicator());
             },
+          ),
+        ),
+        floatingActionButton: Column(
+          mainAxisAlignment: MainAxisAlignment.end,
+          spacing: 8,
+          children: [
+            FloatingActionButton(
+              onPressed: () {},
+              child: Icon(Icons.sledding_sharp),
+            ),
+            FloatingActionButton(
+              onPressed: () {
+                showModalBottomSheet(
+                  context: _scaffoldKey.currentContext!,
+                  builder: (context) {
+                    return Padding(
+                      padding: EdgeInsets.all(8),
+                      child: Column(
+                        children: [
+                          ListTile(
+                            leading: const Icon(Icons.public),
+                            title: const Text('Par continent'),
+                            onTap: () {
+                              print("Par continent selected");
+                            },
+                          ),
+                          ListTile(
+                            leading: const Icon(Icons.people),
+                            title: const Text('Par population'),
+                            onTap: () {
+                              print("Par population selected");
+                            },
+                          ),
+                          ListTile(
+                            leading: const Icon(Icons.format_list_numbered),
+                            title: const Text('Par nom'),
+                            onTap: () {
+                              print("Par nom");
+                            },
+                          ),
+                          ListTile(
+                            leading: const Icon(Icons.format_list_numbered),
+                            title: const Text('Par langue'),
+                            onTap: () {
+                              print("Par langue");
+                            },
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                );
+              },
+              child: const Icon(Icons.filter_list),
+            ),
+          ],
+        ),
+        extendBody: true,
+        bottomNavigationBar: Container(
+          decoration: BoxDecoration(
+            color: Colors.cyan,
+            borderRadius: BorderRadius.circular(50),
+          ),
+          width: double.infinity,
+          height: 40,
+
+          margin: EdgeInsets.only(bottom: 16, left: 16, right: 16),
+          child: Slider(
+            value: _currentslidervalue,
+            onChanged: (newValue) {
+              setState(() {
+                _currentslidervalue = newValue;
+              });
+              print(_currentslidervalue);
+            },
+            min: 1,
+            max: 250,
+            label: _currentslidervalue.round().toString(),
           ),
         ),
       ),

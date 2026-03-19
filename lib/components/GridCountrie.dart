@@ -3,7 +3,8 @@ import 'package:le_retour/models/Country_model.dart';
 
 class Gridcountrie extends StatefulWidget {
   final List<Country> countries;
-  const Gridcountrie(this.countries, {super.key});
+  double _currentslidervalue;
+   Gridcountrie(this.countries, this._currentslidervalue, {super.key});
 
   @override
   State<Gridcountrie> createState() => _GridcountrieState();
@@ -22,7 +23,7 @@ class _GridcountrieState extends State<Gridcountrie> {
             mainAxisSpacing: 10,
             crossAxisCount: 2,
           ),
-          itemCount: widget.countries.length,
+          itemCount: widget._currentslidervalue.round().toInt(),
           itemBuilder: (context, int index) {
             Country country = widget.countries[index];
 
