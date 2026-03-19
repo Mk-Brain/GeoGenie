@@ -21,11 +21,18 @@ class _ListcountrieState extends State<Listcountrie> {
           itemBuilder: (context, int index) {
             Country country = widget.countries[index];
             //print("$index>>>>>> translations >>>>>>>>>> ${country.translations}<<<<<<<<<<<<<<");
+          
             return Card(
               child: ListTile(
                 leading: Image.network(
                   country.flags['png'],
                   fit: BoxFit.cover,
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return child;
+                    return const CircularProgressIndicator();
+                  },
+                  errorBuilder: (context, error, stackTrace) =>
+                      Icon(Icons.error),
                   width: 100,
                 ),
                 title: Text(

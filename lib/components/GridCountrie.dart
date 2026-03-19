@@ -30,6 +30,7 @@ class _GridcountrieState extends State<Gridcountrie> {
               children: <Widget>[
                 Container(
                   height: 200,
+                  width: double.infinity,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
                     color: Colors.amber,
@@ -37,6 +38,13 @@ class _GridcountrieState extends State<Gridcountrie> {
                   child: Image.network(
                     country.flags['png']!,
                     fit: BoxFit.cover,
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if(loadingProgress == null) return child;
+                      return const CircularProgressIndicator();
+                    },
+                    errorBuilder: (context, error, stackTrace) =>
+                        Icon(Icons.error),
+                    width: 100,
                   ),
                 ),
                 Container(

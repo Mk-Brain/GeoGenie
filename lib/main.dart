@@ -209,13 +209,22 @@ class _AppState extends State<App> {
             builder: (context, snapshot) {
               if (snapshot.hasError) {
                 print("Erreur lors du chargement des pays: ${snapshot.error}");
-                return Center(
-                  child: Text(
-                    'Erreur: ${snapshot.error}',
-                    style: TextStyle(color: Colors.red),
+                return Container(
+                  width: MediaQuery.of(context).size.width,
+                  height: double.infinity,
+                  child: Expanded(
+                    child: SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      child: Center(
+                        child: Text(
+                          'Erreur: ${snapshot.error}',
+                          style: TextStyle(color: Colors.red),
+                        ),
+                      ),
+                    ),
                   ),
                 );
-              } else if (snapshot.hasData) {
+              } else if (snapshot.hasData) { 
                 c = snapshot.data as List<Country>;
                 print("nombre de pays récupérés: ${c.length}");
                 return isgrid ? Gridcountrie(c) : Listcountrie(c);
