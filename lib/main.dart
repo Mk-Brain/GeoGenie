@@ -195,38 +195,7 @@ class _AppState extends State<App> {
                   builder: (context) {
                     return Padding(
                       padding: EdgeInsets.all(8),
-                      child: Column(
-                        children: [
-                          ListTile(
-                            leading: const Icon(Icons.public),
-                            title: const Text('Par continent'),
-                            onTap: () {
-                              print("Par continent selected");
-                            },
-                          ),
-                          ListTile(
-                            leading: const Icon(Icons.people),
-                            title: const Text('Par population'),
-                            onTap: () {
-                              print("Par population selected");
-                            },
-                          ),
-                          ListTile(
-                            leading: const Icon(Icons.format_list_numbered),
-                            title: const Text('Par nom'),
-                            onTap: () {
-                              print("Par nom");
-                            },
-                          ),
-                          ListTile(
-                            leading: const Icon(Icons.format_list_numbered),
-                            title: const Text('Par langue'),
-                            onTap: () {
-                              print("Par langue");
-                            },
-                          ),
-                        ],
-                      ),
+                      child: Text("data"),
                     );
                   },
                 );
