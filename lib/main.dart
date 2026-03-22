@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:le_retour/components/GridCountrie.dart';
 import 'package:le_retour/components/ListCountrie.dart';
+import 'package:le_retour/fonctions/filter.dart';
 import 'package:le_retour/models/Country_model.dart';
 import 'package:le_retour/themes/AppThem.dart';
 
@@ -75,9 +76,8 @@ class _AppState extends State<App> {
   int? selectedRadioRegion;
   int? selectedRadioLanguage;
   int? selectedRadioPopulation;
-
+  late double _currentslidervalue;
   bool isgrid = true;
-  double _currentslidervalue = 250;
 
   Future<void> _refreshCountries() async {
     setState(() {
@@ -175,6 +175,10 @@ class _AppState extends State<App> {
               } else if (snapshot.hasData) {
                 c = snapshot.data as List<Country>;
                 print("nombre de pays récupérés: ${c.length}");
+                c = filterCountriesByRegion(c, selectedRadioRegion);
+                c = filterCountriesByPopulation(c, selectedRadioPopulation);
+                c = filterCountriesByLanguage(c, selectedRadioLanguage);
+                _currentslidervalue = c.length.toDouble();
                 return isgrid
                     ? Gridcountrie(c, _currentslidervalue)
                     : Listcountrie(c, _currentslidervalue);
@@ -183,280 +187,229 @@ class _AppState extends State<App> {
             },
           ),
         ),
-        floatingActionButton: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          spacing: 8,
-          children: [
-            FloatingActionButton(
-              onPressed: () {},
-              child: Icon(Icons.sledding_sharp),
-            ),
-            //mise en place des differents filtres de pays dans un bottom sheet
-            FloatingActionButton(
-              onPressed: () {
-                showModalBottomSheet(
-                  context: _scaffoldKey.currentContext!,
-                  isScrollControlled: true,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadiusGeometry.only(
-                      topLeft: Radius.circular(20),
-                      topRight: Radius.circular(20),
-                    ),
+        floatingActionButton: Transform.translate(
+          offset: const Offset(0, -25),
+
+          child: FloatingActionButton(
+            onPressed: () {
+              showModalBottomSheet(
+                context: _scaffoldKey.currentContext!,
+                isScrollControlled: true,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.only(
+                    topLeft: Radius.circular(20),
+                    topRight: Radius.circular(20),
                   ),
-                  builder: (context) {
-                    return FractionallySizedBox(
-                      heightFactor: 0.5,
-                      child: Container(
-                        padding: const EdgeInsets.all(8),
-                        color: const Color.fromRGBO(255, 255, 255, 1),
-                        child: ListView(
-                          children: <Widget>[
-                            Text(
-                              "Filtre par continent",
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
+                ),
+                builder: (context) {
+                  return FractionallySizedBox(
+                    heightFactor: 0.5,
+                    child: Container(
+                      padding: const EdgeInsets.all(8),
+                      color: const Color.fromRGBO(255, 255, 255, 1),
+                      child: ListView(
+                        children: <Widget>[
+                          Text(
+                            "Filtre par continent",
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          GridView(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  childAspectRatio: 4,
+                                ),
+                            children: [
+                              RadioListTile(
+                                toggleable: true,
+                                value: 1,
+                                groupValue: selectedRadioRegion,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedRadioRegion = value;
+                                  });
+                                },
+                                title: Text("Afrique"),
                               ),
-                            ),
-                            GridView(
-                              shrinkWrap: true,
-                              physics: NeverScrollableScrollPhysics(),
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    childAspectRatio: 4,
-                                  ),
-                              children: [
-                                RadioListTile(
-                                  toggleable: true,
-                                  value: 1,
-                                  groupValue: selectedRadioRegion,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioRegion = value;
-                                    });
-                                  },
-                                  title: Text("Afrique"),
-                                ),
-                                RadioListTile(
-                                  value: 2,
-                                  toggleable: true,
-                                  groupValue: selectedRadioRegion,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioRegion = value;
-                                    });
-                                  },
-                                  title: Text("Amérique"),
-                                ),
-                                RadioListTile(
-                                  value: 3,
-                                  toggleable: true,
-                                  groupValue: selectedRadioRegion,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioRegion = value;
-                                    });
-                                  },
-                                  title: Text("Asie"),
-                                ),
-                                RadioListTile(
-                                  value: 4,
-                                  toggleable: true,
-                                  groupValue: selectedRadioRegion,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioRegion = value;
-                                    });
-                                  },
-                                  title: Text("Europe"),
-                                ),
-                                RadioListTile(
-                                  value: 5,
-                                  toggleable: true,
-                                  groupValue: selectedRadioRegion,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioRegion = value;
-                                    });
-                                  },
-                                  title: Text("Océanie"),
-                                ),
-                              ],
-                            ),
-                            Text(
-                              "Filtre par langue populaire",
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
+                              RadioListTile(
+                                value: 2,
+                                toggleable: true,
+                                groupValue: selectedRadioRegion,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedRadioRegion = value;
+                                  });
+                                },
+                                title: Text("Amérique"),
                               ),
-                            ),
-                            GridView(
-                              shrinkWrap: true,
-                              physics: NeverScrollableScrollPhysics(),
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    childAspectRatio: 4,
-                                  ),
-                              children: [
-                                RadioListTile(
-                                  toggleable: true,
-                                  value: 1,
-                                  groupValue: selectedRadioLanguage,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioLanguage = value;
-                                    });
-                                  },
-                                  title: Text("Français"),
-                                ),
-                                RadioListTile(
-                                  value: 2,
-                                  toggleable: true,
-                                  groupValue: selectedRadioLanguage,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioLanguage = value;
-                                    });
-                                  },
-                                  title: Text("Anglais"),
-                                ),
-                                RadioListTile(
-                                  value: 3,
-                                  toggleable: true,
-                                  groupValue: selectedRadioLanguage,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioLanguage = value;
-                                    });
-                                  },
-                                  title: Text("Espaniol"),
-                                ),
-                                RadioListTile(
-                                  value: 4,
-                                  toggleable: true,
-                                  groupValue: selectedRadioLanguage,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioLanguage = value;
-                                    });
-                                  },
-                                  title: Text("Arabe"),
-                                ),
-                                RadioListTile(
-                                  value: 5,
-                                  toggleable: true,
-                                  groupValue: selectedRadioLanguage,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioLanguage = value;
-                                    });
-                                  },
-                                  title: Text("Chinois"),
-                                ),
-                                RadioListTile(
-                                  value: 6,
-                                  toggleable: true,
-                                  groupValue: selectedRadioLanguage,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioLanguage = value;
-                                    });
-                                  },
-                                  title: Text("hindi"),
-                                ),
-                              ],
-                            ),
-                            Text(
-                              "Filtrer par population",
-                              style: TextStyle(
-                                color: Colors.black,
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
+                              RadioListTile(
+                                value: 3,
+                                toggleable: true,
+                                groupValue: selectedRadioRegion,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedRadioRegion = value;
+                                  });
+                                },
+                                title: Text("Asie"),
                               ),
+                              RadioListTile(
+                                value: 4,
+                                toggleable: true,
+                                groupValue: selectedRadioRegion,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedRadioRegion = value;
+                                  });
+                                },
+                                title: Text("Europe"),
+                              ),
+                              RadioListTile(
+                                value: 5,
+                                toggleable: true,
+                                groupValue: selectedRadioRegion,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedRadioRegion = value;
+                                  });
+                                },
+                                title: Text("Océanie"),
+                              ),
+                            ],
+                          ),
+                          Text(
+                            "Filtre par langue populaire",
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
                             ),
-                            GridView(
-                              shrinkWrap: true,
-                              physics: NeverScrollableScrollPhysics(),
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    childAspectRatio: 4,
-                                  ),
-                              children: [
-                                RadioListTile(
-                                  toggleable: true,
-                                  value: 1,
-                                  groupValue: selectedRadioPopulation,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioPopulation = value;
-                                    });
-                                  },
-                                  title: Text("Fortement peuplé"),
+                          ),
+                          GridView(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  childAspectRatio: 4,
                                 ),
-                                RadioListTile(
-                                  value: 2,
-                                  toggleable: true,
-                                  groupValue: selectedRadioPopulation,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioPopulation = value;
-                                    });
-                                  },
-                                  title: Text("Moyennement peuplé"),
-                                ),
-                                RadioListTile(
-                                  value: 3,
-                                  toggleable: true,
-                                  groupValue: selectedRadioPopulation,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      selectedRadioPopulation = value;
-                                    });
-                                  },
-                                  title: Text("Faiblement peuplé"),
-                                ),
-                              ],
+                            children: [
+                              RadioListTile(
+                                toggleable: true,
+                                value: 1,
+                                groupValue: selectedRadioLanguage,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedRadioLanguage = value;
+                                  });
+                                },
+                                title: Text("Français"),
+                              ),
+                              RadioListTile(
+                                value: 2,
+                                toggleable: true,
+                                groupValue: selectedRadioLanguage,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedRadioLanguage = value;
+                                  });
+                                },
+                                title: Text("Anglais"),
+                              ),
+                              RadioListTile(
+                                value: 3,
+                                toggleable: true,
+                                groupValue: selectedRadioLanguage,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedRadioLanguage = value;
+                                  });
+                                },
+                                title: Text("Espaniol"),
+                              ),
+                              RadioListTile(
+                                value: 4,
+                                toggleable: true,
+                                groupValue: selectedRadioLanguage,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedRadioLanguage = value;
+                                  });
+                                },
+                                title: Text("Arabe"),
+                              ),
+                              
+                            ],
+                          ),
+                          Text(
+                            "Filtrer par population",
+                            style: TextStyle(
+                              color: Colors.black,
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
                             ),
-                          ],
-                        ),
+                          ),
+                          GridView(
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  childAspectRatio: 4,
+                                ),
+                            children: [
+                              RadioListTile(
+                                toggleable: true,
+                                value: 1,
+                                groupValue: selectedRadioPopulation,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedRadioPopulation = value;
+                                  });
+                                },
+                                title: Text("Fortement peuplé"),
+                              ),
+                              RadioListTile(
+                                value: 2,
+                                toggleable: true,
+                                groupValue: selectedRadioPopulation,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedRadioPopulation = value;
+                                  });
+                                },
+                                title: Text("Moyennement peuplé"),
+                              ),
+                              RadioListTile(
+                                value: 3,
+                                toggleable: true,
+                                groupValue: selectedRadioPopulation,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedRadioPopulation = value;
+                                  });
+                                },
+                                title: Text("Faiblement peuplé"),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
-                    );
-                  },
-                );
-              },
-              child: const Icon(Icons.filter_list),
-            ),
-          ],
+                    ),
+                  );
+                },
+              );
+            },
+            child: const Icon(Icons.filter_list),
+          ),
         ),
         extendBody: true,
-        bottomNavigationBar: Container(
-          decoration: BoxDecoration(
-            color: Colors.cyan,
-            borderRadius: BorderRadius.circular(50),
-          ),
-          width: double.infinity,
-          height: 40,
-
-          margin: EdgeInsets.only(bottom: 16, left: 16, right: 16),
-          child: Slider(
-            value: _currentslidervalue,
-            divisions: 250,
-            onChanged: (newValue) {
-              setState(() {
-                _currentslidervalue = newValue;
-              });
-              print(_currentslidervalue);
-            },
-            min: 1,
-            max: 250,
-            label: _currentslidervalue.round().toString(),
-          ),
-        ),
       ),
     );
   }
