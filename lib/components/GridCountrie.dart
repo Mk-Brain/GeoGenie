@@ -13,6 +13,7 @@ class Gridcountrie extends StatefulWidget {
 class _GridcountrieState extends State<Gridcountrie> {
   @override
   Widget build(BuildContext context) {
+    
     return Padding(
       padding: const EdgeInsets.only(left: 8, right: 8, top: 4),
       child: Scrollbar(
@@ -26,6 +27,9 @@ class _GridcountrieState extends State<Gridcountrie> {
           itemCount: widget._currentslidervalue.round().toInt(),
           itemBuilder: (context, int index) {
             Country country = widget.countries[index];
+            print(
+              "$index>>>>>> translations >>>>>>>>>> ${country.languages}<<<<<<<<<<<<<<",
+            );
 
             return Stack(
               children: <Widget>[

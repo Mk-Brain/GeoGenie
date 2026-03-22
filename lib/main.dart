@@ -72,6 +72,9 @@ class _AppState extends State<App> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   Future<List<Country>> countries = Future.value([]);
   List<Country> c = [];
+  int? selectedRadioRegion;
+  int? selectedRadioLanguage;
+  int? selectedRadioPopulation;
 
   bool isgrid = true;
   double _currentslidervalue = 250;
@@ -188,14 +191,240 @@ class _AppState extends State<App> {
               onPressed: () {},
               child: Icon(Icons.sledding_sharp),
             ),
+            //mise en place des differents filtres de pays dans un bottom sheet
             FloatingActionButton(
               onPressed: () {
                 showModalBottomSheet(
                   context: _scaffoldKey.currentContext!,
+                  isScrollControlled: true,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.only(
+                      topLeft: Radius.circular(20),
+                      topRight: Radius.circular(20),
+                    ),
+                  ),
                   builder: (context) {
-                    return Padding(
-                      padding: EdgeInsets.all(8),
-                      child: Text("data"),
+                    return FractionallySizedBox(
+                      heightFactor: 0.5,
+                      child: Container(
+                        padding: const EdgeInsets.all(8),
+                        color: const Color.fromRGBO(255, 255, 255, 1),
+                        child: ListView(
+                          children: <Widget>[
+                            Text(
+                              "Filtre par continent",
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            GridView(
+                              shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    childAspectRatio: 4,
+                                  ),
+                              children: [
+                                RadioListTile(
+                                  toggleable: true,
+                                  value: 1,
+                                  groupValue: selectedRadioRegion,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioRegion = value;
+                                    });
+                                  },
+                                  title: Text("Afrique"),
+                                ),
+                                RadioListTile(
+                                  value: 2,
+                                  toggleable: true,
+                                  groupValue: selectedRadioRegion,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioRegion = value;
+                                    });
+                                  },
+                                  title: Text("Amérique"),
+                                ),
+                                RadioListTile(
+                                  value: 3,
+                                  toggleable: true,
+                                  groupValue: selectedRadioRegion,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioRegion = value;
+                                    });
+                                  },
+                                  title: Text("Asie"),
+                                ),
+                                RadioListTile(
+                                  value: 4,
+                                  toggleable: true,
+                                  groupValue: selectedRadioRegion,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioRegion = value;
+                                    });
+                                  },
+                                  title: Text("Europe"),
+                                ),
+                                RadioListTile(
+                                  value: 5,
+                                  toggleable: true,
+                                  groupValue: selectedRadioRegion,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioRegion = value;
+                                    });
+                                  },
+                                  title: Text("Océanie"),
+                                ),
+                              ],
+                            ),
+                            Text(
+                              "Filtre par langue populaire",
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            GridView(
+                              shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    childAspectRatio: 4,
+                                  ),
+                              children: [
+                                RadioListTile(
+                                  toggleable: true,
+                                  value: 1,
+                                  groupValue: selectedRadioLanguage,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioLanguage = value;
+                                    });
+                                  },
+                                  title: Text("Français"),
+                                ),
+                                RadioListTile(
+                                  value: 2,
+                                  toggleable: true,
+                                  groupValue: selectedRadioLanguage,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioLanguage = value;
+                                    });
+                                  },
+                                  title: Text("Anglais"),
+                                ),
+                                RadioListTile(
+                                  value: 3,
+                                  toggleable: true,
+                                  groupValue: selectedRadioLanguage,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioLanguage = value;
+                                    });
+                                  },
+                                  title: Text("Espaniol"),
+                                ),
+                                RadioListTile(
+                                  value: 4,
+                                  toggleable: true,
+                                  groupValue: selectedRadioLanguage,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioLanguage = value;
+                                    });
+                                  },
+                                  title: Text("Arabe"),
+                                ),
+                                RadioListTile(
+                                  value: 5,
+                                  toggleable: true,
+                                  groupValue: selectedRadioLanguage,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioLanguage = value;
+                                    });
+                                  },
+                                  title: Text("Chinois"),
+                                ),
+                                RadioListTile(
+                                  value: 6,
+                                  toggleable: true,
+                                  groupValue: selectedRadioLanguage,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioLanguage = value;
+                                    });
+                                  },
+                                  title: Text("hindi"),
+                                ),
+                              ],
+                            ),
+                            Text(
+                              "Filtrer par population",
+                              style: TextStyle(
+                                color: Colors.black,
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            GridView(
+                              shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    childAspectRatio: 4,
+                                  ),
+                              children: [
+                                RadioListTile(
+                                  toggleable: true,
+                                  value: 1,
+                                  groupValue: selectedRadioPopulation,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioPopulation = value;
+                                    });
+                                  },
+                                  title: Text("Fortement peuplé"),
+                                ),
+                                RadioListTile(
+                                  value: 2,
+                                  toggleable: true,
+                                  groupValue: selectedRadioPopulation,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioPopulation = value;
+                                    });
+                                  },
+                                  title: Text("Moyennement peuplé"),
+                                ),
+                                RadioListTile(
+                                  value: 3,
+                                  toggleable: true,
+                                  groupValue: selectedRadioPopulation,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      selectedRadioPopulation = value;
+                                    });
+                                  },
+                                  title: Text("Faiblement peuplé"),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
                     );
                   },
                 );
