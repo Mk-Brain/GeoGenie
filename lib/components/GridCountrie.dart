@@ -35,7 +35,7 @@ class _GridcountrieState extends State<Gridcountrie> {
             itemBuilder: (context, int index) {
               Country country = widget.countries[index];
               print(
-                "$index>>>>>> translations >>>>>>>>>> ${country.languages}<<<<<<<<<<<<<<",
+                "$index>>>>>> translations >>>>>>>>>> ${country.flags}<<<<<<<<<<<<<<",
               );
 
               return Stack(

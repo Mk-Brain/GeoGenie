@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:le_retour/components/GridCountrie.dart';
 import 'package:le_retour/components/ListCountrie.dart';
 import 'package:le_retour/fonctions/filter.dart';
+import 'package:le_retour/fonctions/sort.dart';
 import 'package:le_retour/models/Country_model.dart';
 import 'package:le_retour/themes/AppThem.dart';
 
@@ -21,10 +22,10 @@ void main() {
   runApp(const App());
 }
 
-//requette pour recuperer les pays
+
 Future<List<Country>> fetchCountries() async {
   final uri = Uri.parse(
-    'https://restcountries.com/v3.1/all?fields=translations,capital,currencies,flags,region,languages,independent,population',
+    'https://restcountries.com/v3.1/all?fields=translations,capital,currencies,flags,region,languages,independent,population,idd,demonyms,maps',
   );
   //si la requette echoue a cause d'une erreur de reseau,
   //on essaye une fois de plus avant de jeter l'exception
@@ -78,6 +79,10 @@ class _AppState extends State<App> {
   int? selectedRadioPopulation;
   late double _currentslidervalue;
   bool isgrid = true;
+  bool isSortedByNameAsc = false;
+  bool isSortedByNameDesc = false;
+  bool isSortedByPopulationAsc = false;
+  bool isSortedByPopulationDesc = false;
 
   Future<void> _refreshCountries() async {
     setState(() {
@@ -128,6 +133,16 @@ class _AppState extends State<App> {
                     ],
                   ),
                 ),
+                PopupMenuItem(
+                  value: 3,
+                  child: Row(
+                    children: [
+                      const Icon(Icons.sort),
+                      const SizedBox(width: 10),
+                      const Text("Trier par"),
+                    ],
+                  ),
+                ),
               ],
               offset: const Offset(0, 50),
               color: Theme.of(context).primaryColor,
@@ -143,6 +158,69 @@ class _AppState extends State<App> {
                   setState(() {
                     isgrid = true;
                   });
+                } else if (value == 3) {
+                  showModalBottomSheet(
+                    context: _scaffoldKey.currentContext!,
+                    builder: (context) {
+                      return FractionallySizedBox(
+                        heightFactor: 0.5,
+                        child: ListView(
+                          children: <Widget>[
+                            ListTile(
+                              leading: Icon(Icons.sort_by_alpha),
+                              title: Text("Trier par nom (A - Z)"),
+                              onTap: () {
+                                setState(() {
+                                  isSortedByNameAsc = !isSortedByNameAsc;
+                                  isSortedByNameDesc = false;
+                                  isSortedByPopulationAsc = false;
+                                  isSortedByPopulationDesc = false;
+                                });
+                              },
+                            ),
+                            ListTile(
+                              leading: Icon(Icons.sort_by_alpha),
+                              title: Text("Trier par nom (Z - A)"),
+                              onTap: () {
+                                setState(() {
+                                  isSortedByNameAsc = false;
+                                  isSortedByNameDesc = !isSortedByNameDesc;
+                                  isSortedByPopulationAsc = false;
+                                  isSortedByPopulationDesc = false;
+                                });
+                              },
+                            ),
+                            ListTile(
+                              leading: Icon(Icons.people),
+                              title: Text("Trier par population (croissant)"),
+                              onTap: () {
+                                setState(() {
+                                  isSortedByNameAsc = false;
+                                  isSortedByNameDesc = false;
+                                  isSortedByPopulationAsc =
+                                      !isSortedByPopulationAsc;
+                                  isSortedByPopulationDesc = false;
+                                });
+                              },
+                            ),
+                            ListTile(
+                              leading: Icon(Icons.people),
+                              title: Text("Trier par population (décroissant)"),
+                              onTap: () {
+                                setState(() {
+                                  isSortedByNameAsc = false;
+                                  isSortedByNameDesc = false;
+                                  isSortedByPopulationAsc = false;
+                                  isSortedByPopulationDesc =
+                                      !isSortedByPopulationDesc;
+                                });
+                              },
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  );
                 }
               },
             ),
@@ -175,9 +253,15 @@ class _AppState extends State<App> {
               } else if (snapshot.hasData) {
                 c = snapshot.data as List<Country>;
                 print("nombre de pays récupérés: ${c.length}");
+                //appliquer les filtres sur la liste des pays avant de les afficher
                 c = filterCountriesByRegion(c, selectedRadioRegion);
                 c = filterCountriesByPopulation(c, selectedRadioPopulation);
                 c = filterCountriesByLanguage(c, selectedRadioLanguage);
+                //appliquer les tris sur la liste des pays avant de les afficher
+                sortCountriesByNameAsc(c, isSortedByNameAsc);
+                sortCountriesByPopulationAsc(c, isSortedByPopulationAsc);
+                sortCountriesByNameDesc(c, isSortedByNameDesc);
+                sortCountriesByPopulationDesc(c, isSortedByPopulationDesc);
                 _currentslidervalue = c.length.toDouble();
                 return isgrid
                     ? Gridcountrie(c, _currentslidervalue)
@@ -344,7 +428,6 @@ class _AppState extends State<App> {
                                 },
                                 title: Text("Arabe"),
                               ),
-                              
                             ],
                           ),
                           Text(
