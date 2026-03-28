@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:le_retour/models/Country_model.dart';
+import 'package:le_retour/pages/AboutContry.dart';
 
 // ignore: must_be_immutable
 class Listcountrie extends StatefulWidget {
@@ -28,6 +29,14 @@ class _ListcountrieState extends State<Listcountrie> {
 
               return Card(
                 child: ListTile(
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => Aboutcontry(country),
+                      ),
+                    );
+                  },
                   leading: Image.network(
                     country.flags['png'],
                     fit: BoxFit.cover,

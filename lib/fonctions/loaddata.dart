@@ -6,7 +6,7 @@ import 'package:le_retour/models/Country_model.dart';
 Future<List<Country>> fetchCountries() async {
   final uri = Uri.parse(
     'https://restcountries.com/v3.1/all?fields=translations,capital,currencies,flags,region,languages,independent,population',
-  );//,idd,demonyms,maps
+  ); //,idd,demonyms,maps
   //si la requette echoue a cause d'une erreur de reseau,
   //on essaye une fois de plus avant de jeter l'exception
   try {
