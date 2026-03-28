@@ -31,7 +31,7 @@ class _GridcountrieState extends State<Gridcountrie> {
             itemBuilder: (context, int index) {
               Country country = widget.countries[index];
               print(
-                "$index>>>>>> translations >>>>>>>>>> ${country.currencies}<<<<<<<<<<<<<<",
+                "$index>>>>>> idd >>>>>>>>>> ${country.latlng}<<<<<<<<<<<<<<",
               );
 
               return GestureDetector(

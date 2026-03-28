@@ -12,11 +12,6 @@ class Aboutcontry extends StatefulWidget {
 class _AboutcontryState extends State<Aboutcontry> {
   @override
   Widget build(BuildContext context) {
-    List<String> codeMonnaie = widget.country.currencies.keys.toList();
-    var ListMonnaie = [];
-    for (var key in codeMonnaie) {
-      ListMonnaie.add("$key(${widget.country.currencies[key]['symbol']})");
-    }
     return Scaffold(
       appBar: AppBar(),
       body: SingleChildScrollView(
@@ -45,7 +40,7 @@ class _AboutcontryState extends State<Aboutcontry> {
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             SizedBox(
-               width: double.infinity,
+              width: double.infinity,
               child: Card(
                 elevation: 16,
                 child: Text(
@@ -106,17 +101,7 @@ class _AboutcontryState extends State<Aboutcontry> {
                   "Superficie :",
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
-              ),
-            ),
-            Card(
-              elevation: 16,
-              shadowColor: Colors.grey,
-              child: ListTile(
-                title: Text(
-                  "Code de Monnaies :",
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-                trailing: Text(ListMonnaie.toString()),
+                trailing: Text("${widget.country.area} km²"),
               ),
             ),
             Card(
@@ -127,6 +112,9 @@ class _AboutcontryState extends State<Aboutcontry> {
                   "Nom habitants :",
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
+                trailing: Text(
+                  "${widget.country.demonyms!['fra']?['m'] ?? "Aucun nom"}",
+                ),
               ),
             ),
             Card(
@@ -136,6 +124,9 @@ class _AboutcontryState extends State<Aboutcontry> {
                 title: Text(
                   "Id téléphonique :",
                   style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                trailing: Text(
+                  "${widget.country.idd!['root']}${widget.country.idd!['suffixes'] ?? ""}",
                 ),
               ),
             ),
