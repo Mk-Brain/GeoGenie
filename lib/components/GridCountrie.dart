@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:le_retour/models/Country_model.dart';
 
+// ignore: must_be_immutable
 class Gridcountrie extends StatefulWidget {
   final List<Country> countries;
   double _currentslidervalue;
@@ -11,12 +12,6 @@ class Gridcountrie extends StatefulWidget {
 }
 
 class _GridcountrieState extends State<Gridcountrie> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,9 +29,7 @@ class _GridcountrieState extends State<Gridcountrie> {
             itemCount: widget._currentslidervalue.round().toInt(),
             itemBuilder: (context, int index) {
               Country country = widget.countries[index];
-              print(
-                "$index>>>>>> translations >>>>>>>>>> ${country.flags}<<<<<<<<<<<<<<",
-              );
+              //print( "$index>>>>>> translations >>>>>>>>>> ${country.flags}<<<<<<<<<<<<<<",);
 
               return Stack(
                 children: <Widget>[
@@ -90,7 +83,6 @@ class _GridcountrieState extends State<Gridcountrie> {
         ),
         width: double.infinity,
         height: 40,
-
         margin: EdgeInsets.only(bottom: 16, left: 16, right: 16),
         child: Slider(
           value: widget._currentslidervalue,

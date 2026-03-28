@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:le_retour/models/Country_model.dart';
 
+// ignore: must_be_immutable
 class Listcountrie extends StatefulWidget {
   final List<Country> countries;
   double _currentslidervalue;
